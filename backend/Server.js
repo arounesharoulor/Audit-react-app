@@ -1,14 +1,19 @@
+require("dotenv").config();   // ⭐ ADD THIS LINE AT VERY TOP
+
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./db");
 
 const app = express();
 
+// Connect Database
 connectDB();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
+// Test route
 app.get("/", (req, res) => {
   res.send("Backend Running ✅");
 });
@@ -24,6 +29,7 @@ app.get("/dashboard", (req, res) => {
   });
 });
 
+// Upload routes
 app.use("/api", require("./routes/uploadRoutes"));
 
 // Audit logs endpoint
@@ -40,8 +46,7 @@ app.get("/api/audit-logs", async (req, res) => {
   }
 });
 
-
-// ⭐⭐⭐ IMPORTANT FOR DEPLOYMENT ⭐⭐⭐
+// ⭐ IMPORTANT FOR RENDER DEPLOYMENT
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
